@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIB — Laboratory of Innovative Biotechnologies</title>
+<meta name="description" content="LIB is an independent Ukrainian research-and-production biotech company: from scientific research to industrial biological solutions for agriculture, livestock, forestry and the circular bioeconomy.">
+<meta name="theme-color" content="#F5F3EC">
+<!-- Draft preview: keep it out of search results until it replaces the official site -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stasusss.github.io/lab-ib-landing/">
+<meta property="og:title" content="LIB — Laboratory of Innovative Biotechnologies">
+<meta property="og:description" content="From scientific research to industrial biotechnology. Independent Ukrainian research-and-production company.">
+<meta property="og:image" content="https://stasusss.github.io/lab-ib-landing/assets/img/lab-team.jpg">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="1002">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/logo-black.png">
+<link rel="preload" href="assets/fonts/Literata-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Onest-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  // Pick the language before first paint to avoid a flash of the wrong one.
+  (function () {
+    var p = new URLSearchParams(location.search).get('lang');
+    var saved = null;
+    try { saved = localStorage.getItem('lib-lang'); } catch (e) {}
+    var lang = (p === 'uk' || p === 'ua') ? 'uk' : (p === 'en' ? 'en' : (saved || 'en'));
+    document.documentElement.lang = lang;
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Laboratory of Innovative Biotechnologies (LIB)",
+  "alternateName": "ТОВ «Лабораторія інноваційних біотехнологій»",
+  "url": "https://www.lab-ib.com.ua/",
+  "logo": "https://www.lab-ib.com.ua/images/logo-black.png",
+  "email": "office@lab-ib.com.ua",
+  "telephone": "+380500700110",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "106 Bohdana Khmelnytskoho St",
+    "addressLocality": "Lviv",
+    "postalCode": "79024",
+    "addressRegion": "Lviv region",
+    "addressCountry": "UA"
+  }
+}
+</script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="uk">Перейти до змісту</span></a>
+
+<!-- Print-only cover line for the PDF company profile -->
+<div class="print-head" aria-hidden="true">
+  <img src="assets/img/logo-black.png" alt="" width="42" height="31">
+  <span><span lang="en">Company profile</span><span lang="uk">Профіль компанії</span> · www.lab-ib.com.ua · office@lab-ib.com.ua · +38 050 070 01 10</span>
+</div>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <img src="assets/img/logo-black.png" alt="LIB" width="42" height="31">
+      <span class="brand-name">
+        <span lang="en">Laboratory of Innovative<br>Biotechnologies</span>
+        <span lang="uk">Лабораторія інноваційних<br>біотехнологій</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="site-nav" data-nav>
+      <a href="#about"><span lang="en">About</span><span lang="uk">Про нас</span></a>
+      <a href="#directions"><span lang="en">Directions</span><span lang="uk">Напрями</span></a>
+      <a href="#platform"><span lang="en">Platform</span><span lang="uk">Платформа</span></a>
+      <a href="#pipeline"><span lang="en">Lab to market</span><span lang="uk">До ринку</span></a>
+      <a href="#infrastructure"><span lang="en">Production</span><span lang="uk">Виробництво</span></a>
+      <a href="#eu"><span lang="en">EU priorities</span><span lang="uk">Цілі ЄС</span></a>
+      <a href="#partner"><span lang="en">Partnership</span><span lang="uk">Партнерство</span></a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language / Мова">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="uk" aria-pressed="false">UA</button>
+      </div>
+      <button type="button" class="btn btn-small btn-outline hide-sm" data-print>
+        <span lang="en">Profile PDF</span><span lang="uk">Профіль PDF</span>
+      </button>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="visually-hidden"><span lang="en">Menu</span><span lang="uk">Меню</span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">
+        <span lang="en">LIB · Research &amp; production biotech company · Lviv, Ukraine</span>
+        <span lang="uk">ЛІБ · Науково-виробнича біотехнологічна компанія · Львів, Україна</span>
+      </p>
+      <h1>
+        <span lang="en">From scientific research <em>to industrial biotechnology</em></span>
+        <span lang="uk">Від наукової розробки <em>до промислового впровадження</em></span>
+      </h1>
+      <p class="lead">
+        <span lang="en">An independent Ukrainian research-and-production company. We develop, manufacture and commercialise biological products for agriculture, livestock, forestry, environmental protection and other areas of the bioeconomy.</span>
+        <span lang="uk">Незалежна українська науково-виробнича компанія. Розробляємо, виробляємо й комерціалізуємо біотехнологічні продукти для сільського господарства, тваринництва, лісового господарства, екології та інших галузей біоекономіки.</span>
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#partner">
+          <span lang="en">Partner with LIB</span><span lang="uk">Стати партнером</span>
+          <svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button type="button" class="btn btn-outline" data-print>
+          <svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v10m-4-4 4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span lang="en">Company profile (PDF)</span><span lang="uk">Профіль компанії (PDF)</span>
+        </button>
+      </div>
+    </div>
+
+    <figure class="dish-figure">
+      <div class="dish" data-dish>
+        <canvas class="dish-canvas" aria-hidden="true" data-dish-canvas></canvas>
+        <ul class="dish-labels" data-dish-labels>
+          <li><a href="#dir-agri" data-colony="0"><i style="--c:var(--c-agri)"></i><span lang="en">Agri</span><span lang="uk">Агро</span></a></li>
+          <li><a href="#dir-feed" data-colony="1"><i style="--c:var(--c-feed)"></i><span lang="en">Feed</span><span lang="uk">Корми</span></a></li>
+          <li><a href="#dir-eco" data-colony="2"><i style="--c:var(--c-eco)"></i><span lang="en">Environment</span><span lang="uk">Екологія</span></a></li>
+          <li><a href="#dir-forest" data-colony="3"><i style="--c:var(--c-forest)"></i><span lang="en">Forestry</span><span lang="uk">Ліс</span></a></li>
+          <li><a href="#dir-vet" data-colony="4"><i style="--c:var(--c-vet)"></i><span lang="en">Veterinary</span><span lang="uk">Ветеринарія</span></a></li>
+          <li><a href="#dir-cosmetic" data-colony="5"><i style="--c:var(--c-cos)"></i><span lang="en">Cosmetics</span><span lang="uk">Косметика</span></a></li>
+          <li><a href="#dir-applied" data-colony="6"><i style="--c:var(--c-new)"></i><span lang="en">Applied</span><span lang="uk">Прикладні</span></a></li>
+          <li class="is-core"><a href="#platform" data-colony="7"><span lang="en">LIB platform</span><span lang="uk">Платформа ЛІБ</span></a></li>
+        </ul>
+      </div>
+      <figcaption>
+        <span class="fig-no">Fig. 01</span>
+        <span lang="en">Seven biotechnology directions grown from one technology platform. Select a colony to explore it.</span>
+        <span lang="uk">Сім напрямів біотехнологій, що виросли з однієї технологічної платформи. Оберіть колонію, щоб дізнатися більше.</span>
+        <button type="button" class="pause-btn" data-dish-pause>
+          <span class="when-playing"><span lang="en">Pause animation</span><span lang="uk">Зупинити анімацію</span></span>
+          <span class="when-paused"><span lang="en">Play animation</span><span lang="uk">Запустити анімацію</span></span>
+        </button>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <ul class="hero-facts">
+      <li>
+        <strong><span lang="en">Full cycle</span><span lang="uk">Повний цикл</span></strong>
+        <span lang="en">from concept to market</span><span lang="uk">від концепції до ринку</span>
+      </li>
+      <li>
+        <strong>7</strong>
+        <span lang="en">biotechnology directions</span><span lang="uk">напрямів біотехнологій</span>
+      </li>
+      <li>
+        <strong>5</strong>
+        <span lang="en">commercial brands</span><span lang="uk">комерційних брендів</span>
+      </li>
+      <li>
+        <strong><span lang="en">In-house</span><span lang="uk">Власні</span></strong>
+        <span lang="en">laboratory and production, Lviv region</span><span lang="uk">лабораторія та виробництво, Львівщина</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 01 ABOUT / AT A GLANCE ============ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker"><span class="num">01</span><span lang="en">About the company</span><span lang="uk">Про компанію</span></p>
+      <h2>
+        <span lang="en">A science company with its own production</span>
+        <span lang="uk">Наукова компанія з власним виробництвом</span>
+      </h2>
+    </header>
+
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <blockquote class="statement">
+          <p>
+            <span lang="en">“Our goal is to turn scientific developments into economically efficient, technologically sound and competitive industrial solutions.”</span>
+            <span lang="uk">«Наша мета — перетворювати наукові розробки на економічно ефективні, технологічно обґрунтовані та конкурентоспроможні промислові рішення.»</span>
+          </p>
+        </blockquote>
+        <p>
+          <span lang="en">LLC “Laboratory of Innovative Biotechnologies” (LIB) is an independent Ukrainian research-and-production company dedicated to creating, developing and applying biotechnologies in practice. It brings together expertise in applied microbiology, biochemistry, biologically active substances, emulsion systems and industrial technologies.</span>
+          <span lang="uk">ТОВ «Лабораторія інноваційних біотехнологій» (ЛІБ) — незалежна українська науково-виробнича компанія, діяльність якої спрямована на створення, розвиток та практичне застосування біотехнологій. Компанія об'єднує компетенції у сфері прикладної мікробіології, біохімії, біологічно активних речовин, емульсійних систем і промислових технологій.</span>
+        </p>
+        <p>
+          <span lang="en">Strategic focus: new biotech products, expanded production capacity, industrial scale-up of developments and new technology-based business lines.</span>
+          <span lang="uk">Стратегічний напрям розвитку — створення нових біотехнологічних продуктів, розширення виробничих можливостей, промислове масштабування розробок та формування нових технологічних бізнес-напрямів.</span>
+        </p>
+
+        <ol class="pillars">
+          <li>
+            <h3><span lang="en">Science</span><span lang="uk">Наука</span></h3>
+            <p><span lang="en">Applied research aimed at technologies fit for industrial use.</span><span lang="uk">Прикладні дослідження, спрямовані на технології, придатні до промислового впровадження.</span></p>
+          </li>
+          <li>
+            <h3><span lang="en">Production</span><span lang="uk">Виробництво</span></h3>
+            <p><span lang="en">Own infrastructure from experimental batches to serial manufacturing.</span><span lang="uk">Власна інфраструктура — від експериментальних партій до серійного виробництва.</span></p>
+          </li>
+          <li>
+            <h3><span lang="en">Market</span><span lang="uk">Ринок</span></h3>
+            <p><span lang="en">Specialised brands that bring developments to end users.</span><span lang="uk">Спеціалізовані бренди, що доводять розробки до кінцевого споживача.</span></p>
+          </li>
+        </ol>
+      </div>
+
+      <aside class="factsheet reveal" aria-labelledby="factsheet-title">
+        <h3 id="factsheet-title" class="factsheet-title">
+          <span lang="en">Company at a glance</span><span lang="uk">Компанія коротко</span>
+        </h3>
+        <dl>
+          <div><dt><span lang="en">Legal name</span><span lang="uk">Назва</span></dt>
+            <dd><span lang="en">LLC “Laboratory of Innovative Biotechnologies” (LIB)</span><span lang="uk">ТОВ «Лабораторія інноваційних біотехнологій» (ЛІБ)</span></dd></div>
+          <div><dt><span lang="en">Type</span><span lang="uk">Тип</span></dt>
+            <dd><span lang="en">Independent research-and-production company</span><span lang="uk">Незалежна науково-виробнича компанія</span></dd></div>
+          <div><dt><span lang="en">Headquarters</span><span lang="uk">Головний офіс</span></dt>
+            <dd><span lang="en">Lviv, Ukraine</span><span lang="uk">Львів, Україна</span></dd></div>
+          <div><dt><span lang="en">Production site</span><span lang="uk">Виробництво</span></dt>
+            <dd><span lang="en">Kozhychi, Yavoriv district, Lviv region</span><span lang="uk">с. Кожичі, Яворівський р-н, Львівська обл.</span></dd></div>
+          <div><dt><span lang="en">Business model</span><span lang="uk">Модель</span></dt>
+            <dd><span lang="en">Full cycle: R&amp;D → technology → serial production → market</span><span lang="uk">Повний цикл: R&amp;D → технологія → серійне виробництво → ринок</span></dd></div>
+          <div><dt><span lang="en">Brands</span><span lang="uk">Бренди</span></dt>
+            <dd>Wellagro · Driada · ELC · Redusept · LIB Cosmetic</dd></div>
+          <div><dt><span lang="en">Founded</span><span lang="uk">Рік заснування</span></dt>
+            <dd class="tbd"></dd></div>
+          <div><dt><span lang="en">Team</span><span lang="uk">Команда</span></dt>
+            <dd class="tbd"></dd></div>
+          <div><dt><span lang="en">Registration code (EDRPOU)</span><span lang="uk">Код ЄДРПОУ</span></dt>
+            <dd class="tbd"></dd></div>
+          <div><dt><span lang="en">EU Participant Identification Code (PIC)</span><span lang="uk">PIC-код учасника програм ЄС</span></dt>
+            <dd class="tbd"></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 CHALLENGES ============ -->
+<section class="section section-tint" id="challenges">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker"><span class="num">02</span><span lang="en">Why it matters</span><span lang="uk">Чому це важливо</span></p>
+      <h2>
+        <span lang="en">Biological answers to challenges Europe and Ukraine share</span>
+        <span lang="uk">Біологічні відповіді на виклики, спільні для Європи та України</span>
+      </h2>
+      <p class="section-intro">
+        <span lang="en">Agriculture, forestry and waste management have to cut chemical inputs, restore natural resources and close material loops. Our products are designed for exactly these tasks.</span>
+        <span lang="uk">Сільське й лісове господарство та поводження з відходами мають скорочувати хімічне навантаження, відновлювати природні ресурси й замикати цикли використання матеріалів. Наші продукти створені саме для цих завдань.</span>
+      </p>
+    </header>
+
+    <div class="challenge-grid">
+      <article class="challenge reveal" style="--c:var(--c-agri)">
+        <h3><span lang="en">Soil &amp; crops</span><span lang="uk">Ґрунти та врожай</span></h3>
+        <p class="ch-label"><span lang="en">Challenge</span><span lang="uk">Виклик</span></p>
+        <p><span lang="en">Reduce dependence on chemical pesticides and fertilisers without losing yield.</span><span lang="uk">Зменшити залежність від хімічних пестицидів і добрив без втрати врожайності.</span></p>
+        <p class="ch-label ch-answer"><span lang="en">Our response</span><span lang="uk">Наша відповідь</span></p>
+        <p><span lang="en">Microbial and bioactive preparations for plant protection and nutrition, restoring soil fertility and decomposing crop residues.</span><span lang="uk">Мікробіологічні та біоактивні препарати для захисту й живлення рослин, відновлення родючості ґрунтів і деструкції рослинних решток.</span></p>
+      </article>
+      <article class="challenge reveal" style="--c:var(--c-eco)">
+        <h3><span lang="en">Organic waste</span><span lang="uk">Органічні відходи</span></h3>
+        <p class="ch-label"><span lang="en">Challenge</span><span lang="uk">Виклик</span></p>
+        <p><span lang="en">Turn organic waste and pollution into a recoverable resource.</span><span lang="uk">Перетворити органічні відходи й забруднення на ресурс.</span></p>
+        <p class="ch-label ch-answer"><span lang="en">Our response</span><span lang="uk">Наша відповідь</span></p>
+        <p><span lang="en">Biological solutions for composting, organic waste processing, breaking down organic pollutants and environmental clean-up.</span><span lang="uk">Біологічні рішення для компостування, переробки органічних відходів, утилізації органічних забруднень і очищення середовища.</span></p>
+      </article>
+      <article class="challenge reveal" style="--c:var(--c-forest)">
+        <h3><span lang="en">Forests</span><span lang="uk">Ліси</span></h3>
+        <p class="ch-label"><span lang="en">Challenge</span><span lang="uk">Виклик</span></p>
+        <p><span lang="en">Grow healthy planting material for reforestation and resilient forests.</span><span lang="uk">Виростити якісний посадковий матеріал для відновлення лісів.</span></p>
+        <p class="ch-label ch-answer"><span lang="en">Our response</span><span lang="uk">Наша відповідь</span></p>
+        <p><span lang="en">Biological preparations for forestry and nurseries: nutrition and protection of coniferous and broadleaf species.</span><span lang="uk">Біопрепарати для лісового господарства та розсадників: живлення й захист хвойних і листяних культур.</span></p>
+      </article>
+      <article class="challenge reveal" style="--c:var(--c-feed)">
+        <h3><span lang="en">Livestock</span><span lang="uk">Тваринництво</span></h3>
+        <p class="ch-label"><span lang="en">Challenge</span><span lang="uk">Виклик</span></p>
+        <p><span lang="en">Use feed resources more efficiently in livestock and poultry farming.</span><span lang="uk">Ефективніше використовувати кормові ресурси у тваринництві та птахівництві.</span></p>
+        <p class="ch-label ch-answer"><span lang="en">Our response</span><span lang="uk">Наша відповідь</span></p>
+        <p><span lang="en">Functional feed components, lipid complexes and emulsion systems.</span><span lang="uk">Функціональні кормові компоненти, ліпідні комплекси та емульсійні системи.</span></p>
+      </article>
+    </div>
+
+    <p class="ukraine-note reveal">
+      <span lang="en">Ukraine is one of the world's major agricultural producers. Biological solutions made in Ukraine support both its green recovery and European food security.</span>
+      <span lang="uk">Україна — один із найбільших аграрних виробників світу. Біологічні рішення, створені в Україні, працюють і на її зелене відновлення, і на продовольчу безпеку Європи.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ 03 DIRECTIONS ============ -->
+<section class="section" id="directions">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker"><span class="num">03</span><span lang="en">Directions</span><span lang="uk">Напрями діяльності</span></p>
+      <h2>
+        <span lang="en">Seven directions of biotechnology</span>
+        <span lang="uk">Сім напрямів біотехнологій</span>
+      </h2>
+      <p class="section-intro">
+        <span lang="en">One technology platform applied across the bioeconomy — from fields to forests, farms and waste streams.</span>
+        <span lang="uk">Одна технологічна платформа — застосування в різних галузях біоекономіки: від полів до лісів, ферм і переробки відходів.</span>
+      </p>
+    </header>
+
+    <div class="dir-grid">
+      <article class="dir-card reveal" id="dir-agri" style="--c:var(--c-agri)">
+        <div class="dir-top"><svg class="colony-ico" aria-hidden="true"><use href="#colony"/></svg><span class="dir-num">01</span></div>
+        <h3><span lang="en">Agricultural biotechnology</span><span lang="uk">Аграрні біотехнології</span></h3>
+        <p><span lang="en">Microbial and bioactive preparations for modern crop production: biological plant protection, optimised nutrition, higher crop productivity, restoration of soil fertility and biological decomposition of crop residues.</span><span lang="uk">Розробка та виробництво мікробіологічних і біоактивних препаратів для сучасного рослинництва: біологічний захист рослин, оптимізація живлення, підвищення продуктивності культур, відновлення родючості ґрунтів та біологічна деструкція рослинних решток.</span></p>
+        <footer class="dir-foot"><span class="badge badge-market"><span lang="en">On the market</span><span lang="uk">На ринку</span></span><span class="dir-brand">Wellagro</span></footer>
+      </article>
+
+      <article class="dir-card reveal" id="dir-feed" style="--c:var(--c-feed)">
+        <div class="dir-top"><svg class="colony-ico" aria-hidden="true"><use href="#colony"/></svg><span class="dir-num">02</span></div>
+        <h3><span lang="en">Feed biotechnology</span><span lang="uk">Кормові біотехнології</span></h3>
+        <p><span lang="en">Functional feed components, lipid complexes, emulsion systems and biotech products that help livestock and poultry farms use feed resources more efficiently.</span><span lang="uk">Функціональні кормові компоненти, ліпідні комплекси, емульсійні системи та біотехнологічні продукти для ефективнішого використання кормових ресурсів у тваринництві та птахівництві.</span></p>
+        <footer class="dir-foot"><span class="badge badge-market"><span lang="en">On the market</span><span lang="uk">На ринку</span></span><span class="dir-brand">ELC</span></footer>
+      </article>
+
+      <article class="dir-card reveal" id="dir-eco" style="--c:var(--c-eco)">
+        <div class="dir-top"><svg class="colony-ico" aria-hidden="true"><use href="#colony"/></svg><span class="dir-num">03</span></div>
+        <h3><span lang="en">Environmental biotechnology</span><span lang="uk">Екологічні біотехнології</span></h3>
+        <p><span lang="en">Biological solutions for organic waste processing, composting, disposal of organic pollutants, environmental clean-up and reuse of biological resources — technologies for a circular bioeconomy.</span><span lang="uk">Біологічні рішення для переробки органічних відходів, компостування, утилізації органічних забруднень, очищення середовища та повторного використання біологічних ресурсів — технології для циркулярної біоекономіки.</span></p>
+        <footer class="dir-foot"><span class="badge badge-market"><span lang="en">On the market</span><span lang="uk">На ринку</span></span><span class="dir-brand">Redusept</span></footer>
+      </article>
+
+      <article class="dir-card reveal" id="dir-forest" style="--c:var(--c-forest)">
+        <div class="dir-top"><svg class="colony-ico" aria-hidden="true"><use href="#colony"/></svg><span class="dir-num">04</span></div>
+        <h3><span lang="en">Forest biotechnology</span><span lang="uk">Лісові біотехнології</span></h3>
+        <p><span lang="en">Biological preparations for forestry, nurseries and planting-material production: nutrition and protection of coniferous and broadleaf species.</span><span lang="uk">Біологічні препарати для лісового господарства, розсадників і вирощування посадкового матеріалу: живлення та захист хвойних і листяних культур.</span></p>
+        <footer class="dir-foot"><span class="badge badge-market"><span lang="en">On the market</span><span lang="uk">На ринку</span></span><span class="dir-brand">Driada</span></footer>
+      </article>
+
+      <article class="dir-card reveal" id="dir-vet" style="--c:var(--c-vet)">
+        <div class="dir-top"><svg class="colony-ico" aria-hidden="true"><use href="#colony"/></svg><span class="dir-num">05</span></div>
+        <h3><span lang="en">Veterinary biotechnology</span><span lang="uk">Ветеринарні біотехнології</span></h3>
+        <p><span lang="en">Research and development of biological and functional products that support animal health, improve sanitary and biological housing conditions and raise livestock efficiency.</span><span lang="uk">Дослідження і розробка біологічних та функціональних продуктів для підтримки здоров'я тварин, покращення санітарно-біологічних умов їх утримання та підвищення ефективності тваринництва.</span></p>
+        <footer class="dir-foot"><span class="badge badge-emerging"><span lang="en">Emerging direction</span><span lang="uk">Перспективний напрям</span></span></footer>
+      </article>
+
+      <article class="dir-card reveal" id="dir-cosmetic" style="--c:var(--c-cos)">
+        <div class="dir-top"><svg class="colony-ico" aria-hidden="true"><use href="#colony"/></svg><span class="dir-num">06</span></div>
+        <h3><span lang="en">Cosmetic technologies</span><span lang="uk">Косметичні технології</span></h3>
+        <p><span lang="en">A dedicated business line for developing, formulating and manufacturing professional cosmetic and bioactive products, including contract manufacturing.</span><span lang="uk">Окремий бізнес-напрям: розробка, формуляція та виробництво професійних косметичних і біоактивних продуктів, зокрема в межах контрактного виробництва.</span></p>
+        <footer class="dir-foot"><span class="badge badge-market"><span lang="en">On the market</span><span lang="uk">На ринку</span></span><span class="dir-brand">LIB Cosmetic</span></footer>
+      </article>
+
+      <article class="dir-card reveal" id="dir-applied" style="--c:var(--c-new)">
+        <div class="dir-top"><svg class="colony-ico" aria-hidden="true"><use href="#colony"/></svg><span class="dir-num">07</span></div>
+        <h3><span lang="en">New &amp; applied biotechnology</span><span lang="uk">Нові та прикладні біотехнології</span></h3>
+        <p><span lang="en">Exploring new uses of microorganisms, enzymes, biologically active substances and bioprocesses to solve applied problems across industries.</span><span lang="uk">Пошук і розвиток нових сфер застосування мікроорганізмів, ферментів, біологічно активних речовин та біотехнологічних процесів для прикладних завдань різних галузей промисловості.</span></p>
+        <footer class="dir-foot"><span class="badge badge-explore"><span lang="en">Exploratory research</span><span lang="uk">Пошукові дослідження</span></span></footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 PLATFORM ============ -->
+<section class="section section-tint" id="platform">
+  <div class="wrap platform-grid">
+    <div class="platform-copy reveal">
+      <p class="kicker"><span class="num">04</span><span lang="en">Technology platform</span><span lang="uk">Технологічна платформа</span></p>
+      <h2>
+        <span lang="en">One technology platform behind every product</span>
+        <span lang="uk">Одна технологічна платформа за кожним продуктом</span>
+      </h2>
+      <p>
+        <span lang="en">Our R&amp;D focuses on practical problems and on technologies that can be implemented at industrial scale. Every product goes through laboratory research, component compatibility checks, stability assessment, and pilot and production trials.</span>
+        <span lang="uk">Науково-дослідна діяльність ЛІБ орієнтована на вирішення практичних завдань та створення технологій, придатних до промислового впровадження. Кожен продукт проходить лабораторні дослідження, перевірку сумісності компонентів, оцінку стабільності, дослідні та виробничі випробування.</span>
+      </p>
+      <ul class="chips" aria-label="Disciplines">
+        <li><span lang="en">Applied microbiology</span><span lang="uk">Прикладна мікробіологія</span></li>
+        <li><span lang="en">Biochemistry</span><span lang="uk">Біохімія</span></li>
+        <li><span lang="en">Bioactive substances</span><span lang="uk">Біологічно активні речовини</span></li>
+        <li><span lang="en">Emulsion systems</span><span lang="uk">Емульсійні системи</span></li>
+        <li><span lang="en">Industrial technologies</span><span lang="uk">Промислові технології</span></li>
+      </ul>
+    </div>
+
+    <ol class="stack reveal">
+      <li>
+        <span class="stack-id">L1</span>
+        <div>
+          <h3><span lang="en">Microorganisms</span><span lang="uk">Мікроорганізми</span></h3>
+          <p><span lang="en">Cultivation of microorganisms and design of microbial consortia.</span><span lang="uk">Культивування мікроорганізмів і формування мікробних консорціумів.</span></p>
+        </div>
+      </li>
+      <li>
+        <span class="stack-id">L2</span>
+        <div>
+          <h3><span lang="en">Bioactive compounds</span><span lang="uk">Біоактивні компоненти</span></h3>
+          <p><span lang="en">Bioactive metabolites, enzyme complexes and functional components of natural origin.</span><span lang="uk">Біоактивні метаболіти, ферментні комплекси та функціональні компоненти природного походження.</span></p>
+        </div>
+      </li>
+      <li>
+        <span class="stack-id">L3</span>
+        <div>
+          <h3><span lang="en">Formulation</span><span lang="uk">Формуляція</span></h3>
+          <p><span lang="en">Formulation, stabilisation, emulsification and homogenisation of products.</span><span lang="uk">Формуляція, стабілізація, емульгування та гомогенізація продуктів.</span></p>
+        </div>
+      </li>
+      <li>
+        <span class="stack-id">L4</span>
+        <div>
+          <h3><span lang="en">Validation</span><span lang="uk">Валідація</span></h3>
+          <p><span lang="en">Physico-chemical and biological characterisation, stability assessment, pilot and production trials.</span><span lang="uk">Дослідження фізико-хімічних і біологічних властивостей, оцінка стабільності, дослідні та виробничі випробування.</span></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 05 PIPELINE ============ -->
+<section class="section section-dark" id="pipeline">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker"><span class="num">05</span><span lang="en">Lab to market</span><span lang="uk">Шлях до ринку</span></p>
+      <h2>
+        <span lang="en">From concept to market — within one company</span>
+        <span lang="uk">Від концепції до ринку — в одній компанії</span>
+      </h2>
+      <p class="section-intro">
+        <span lang="en">We cover the whole innovation cycle in-house. Indicative Technology Readiness Levels (TRL) show where each stage sits on the European scale.</span>
+        <span lang="uk">Ми проходимо весь інноваційний цикл самостійно. Орієнтовні рівні технологічної готовності (TRL) показують, де кожен етап знаходиться за європейською шкалою.</span>
+      </p>
+    </header>
+
+    <ol class="pipeline" data-pipeline>
+      <li class="stage">
+        <span class="stage-no">01</span>
+        <h3><span lang="en">Scientific concept</span><span lang="uk">Наукова концепція</span></h3>
+        <div class="trl" aria-label="TRL 1–2"><span class="trl-label">TRL 1–2</span><span class="trl-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <p><span lang="en">Defining the problem, the hypothesis and the research approach.</span><span lang="uk">Постановка задачі, наукова гіпотеза та підхід до дослідження.</span></p>
+      </li>
+      <li class="stage">
+        <span class="stage-no">02</span>
+        <h3><span lang="en">Laboratory development</span><span lang="uk">Лабораторна розробка</span></h3>
+        <div class="trl" aria-label="TRL 3–4"><span class="trl-label">TRL 3–4</span><span class="trl-bar" aria-hidden="true"><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <p><span lang="en">Lab research, selection and compatibility of components, stability assessment.</span><span lang="uk">Лабораторні дослідження, підбір і сумісність компонентів, оцінка стабільності.</span></p>
+      </li>
+      <li class="stage is-focus">
+        <span class="stage-no">03</span>
+        <h3><span lang="en">Trials</span><span lang="uk">Випробування</span></h3>
+        <div class="trl" aria-label="TRL 5–6"><span class="trl-label">TRL 5–6</span><span class="trl-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+        <p><span lang="en">Experimental batches, pilot and production trials.</span><span lang="uk">Експериментальні партії, дослідні та виробничі випробування.</span></p>
+      </li>
+      <li class="stage is-focus">
+        <span class="stage-no">04</span>
+        <h3><span lang="en">Scale-up</span><span lang="uk">Масштабування</span></h3>
+        <div class="trl" aria-label="TRL 6–7"><span class="trl-label">TRL 6–7</span><span class="trl-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+        <p><span lang="en">Process development, reproducibility and technical documentation.</span><span lang="uk">Відпрацювання технологічного процесу, відтворюваність, технічна документація.</span></p>
+      </li>
+      <li class="stage">
+        <span class="stage-no">05</span>
+        <h3><span lang="en">Industrial production</span><span lang="uk">Промислове виробництво</span></h3>
+        <div class="trl" aria-label="TRL 8"><span class="trl-label">TRL 8</span><span class="trl-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></span></div>
+        <p><span lang="en">Serial manufacturing with microbiological and physico-chemical quality control.</span><span lang="uk">Серійне виробництво з мікробіологічним і фізико-хімічним контролем якості.</span></p>
+      </li>
+      <li class="stage">
+        <span class="stage-no">06</span>
+        <h3><span lang="en">Commercialisation</span><span lang="uk">Комерціалізація</span></h3>
+        <div class="trl" aria-label="TRL 9"><span class="trl-label">TRL 9</span><span class="trl-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></span></div>
+        <p><span lang="en">Market launch through our own brands, partners and contract manufacturing.</span><span lang="uk">Вихід на ринок через власні бренди, партнерів і контрактне виробництво.</span></p>
+      </li>
+    </ol>
+
+    <div class="pipeline-callout reveal">
+      <p class="callout-label"><span lang="en">Where partnership matters most</span><span lang="uk">Де партнерство важить найбільше</span></p>
+      <p class="callout-text">
+        <span lang="en">Stages 03–04. Trials and scale-up are the most expensive steps in biotechnology. This is where co-funding and consortium partners turn proven lab results into industrial products.</span>
+        <span lang="uk">Етапи 03–04. Випробування й масштабування — найдорожчі кроки в біотехнологіях. Саме тут спільне фінансування та партнери консорціуму перетворюють лабораторні результати на промислові продукти.</span>
+      </p>
+    </div>
+    <p class="footnote">
+      <span lang="en">TRL mapping is indicative and differs from product to product.</span>
+      <span lang="uk">Відповідність TRL орієнтовна й залежить від конкретного продукту.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ 06 INFRASTRUCTURE ============ -->
+<section class="section" id="infrastructure">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker"><span class="num">06</span><span lang="en">Infrastructure</span><span lang="uk">Виробництво та інфраструктура</span></p>
+      <h2>
+        <span lang="en">Our own laboratory and production base</span>
+        <span lang="uk">Власна лабораторна та виробнича база</span>
+      </h2>
+      <p class="section-intro">
+        <span lang="en">LIB is developing its own laboratory and production infrastructure for research, experimental batches, process development and serial manufacturing.</span>
+        <span lang="uk">ЛІБ розвиває власну лабораторну та виробничу інфраструктуру для досліджень, виготовлення експериментальних партій, відпрацювання технологічних процесів та серійного виробництва продукції.</span>
+      </p>
+    </header>
+
+    <div class="infra-grid">
+      <div class="photo-mosaic reveal">
+        <figure class="ph ph-main">
+          <img src="assets/img/lab-team.jpg" width="1500" height="1002" loading="lazy" decoding="async"
+               alt="LIB specialists examining a sample in the laboratory"
+               data-alt-en="LIB specialists examining a sample in the laboratory"
+               data-alt-uk="Фахівчині ЛІБ досліджують зразок у лабораторії">
+        </figure>
+        <figure class="ph">
+          <img src="assets/img/lab-sample.jpg" width="1500" height="1002" loading="lazy" decoding="async"
+               alt="Preparing a sample for analysis"
+               data-alt-en="Preparing a sample for analysis"
+               data-alt-uk="Підготовка зразка до аналізу">
+        </figure>
+        <figure class="ph">
+          <img src="assets/img/lab-shelf.jpg" width="1500" height="1002" loading="lazy" decoding="async"
+               alt="Laboratory samples and finished products on a shelf"
+               data-alt-en="Laboratory samples and finished products on a shelf"
+               data-alt-uk="Лабораторні зразки та готова продукція на полиці">
+        </figure>
+      </div>
+
+      <div class="infra-copy reveal">
+        <h3 class="list-title"><span lang="en">Production capabilities</span><span lang="uk">Виробничі можливості</span></h3>
+        <ol class="cap-list">
+          <li><span lang="en">Microbiological production and cultivation of microorganisms</span><span lang="uk">Мікробіологічне виробництво та культивування мікроорганізмів</span></li>
+          <li><span lang="en">Fermentation processes</span><span lang="uk">Ферментаційні процеси</span></li>
+          <li><span lang="en">Production of liquid biopreparations</span><span lang="uk">Виробництво рідких біопрепаратів</span></li>
+          <li><span lang="en">Emulsification and homogenisation</span><span lang="uk">Емульгування та гомогенізація</span></li>
+          <li><span lang="en">Multi-component bioactive products</span><span lang="uk">Виробництво багатокомпонентних біоактивних продуктів</span></li>
+          <li><span lang="en">Filling and packaging</span><span lang="uk">Фасування та пакування продукції</span></li>
+          <li><span lang="en">Microbiological and physico-chemical quality control</span><span lang="uk">Мікробіологічний і фізико-хімічний контроль якості</span></li>
+        </ol>
+        <p>
+          <span lang="en">We pay particular attention to reproducible processes, consistent product characteristics, quality control and technical documentation.</span>
+          <span lang="uk">Особливу увагу приділяємо відтворюваності технологічних процесів, стабільності характеристик продукції, контролю якості та розробці технічної документації.</span>
+        </p>
+        <div class="priority">
+          <p class="callout-label"><span lang="en">Development priority</span><span lang="uk">Пріоритет розвитку</span></p>
+          <p><span lang="en">Expanding the production base and scaling up biotech manufacturing.</span><span lang="uk">Розширення виробничої бази та масштабування біотехнологічного виробництва.</span></p>
+        </div>
+        <p class="site-loc">
+          <svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 18s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span lang="en">Production site: Kozhychi, Yavoriv district, Lviv region — western Ukraine, close to the EU border</span>
+          <span lang="uk">Виробництво: с. Кожичі, Яворівський р-н, Львівська обл. — захід України, поруч із кордоном ЄС</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 BRANDS ============ -->
+<section class="section section-tint" id="brands">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker"><span class="num">07</span><span lang="en">Brands</span><span lang="uk">Бренди</span></p>
+      <h2>
+        <span lang="en">Proof of commercialisation: our brands</span>
+        <span lang="uk">Доказ комерціалізації: наші бренди</span>
+      </h2>
+      <p class="section-intro">
+        <span lang="en">Specialised product lines and businesses are the practical result of LIB's research and technology work.</span>
+        <span lang="uk">Практичним результатом науково-технологічної діяльності ЛІБ є спеціалізовані продуктові напрями та бізнес-проєкти.</span>
+      </p>
+    </header>
+
+    <div class="brand-grid">
+      <article class="brand-card reveal" style="--c:var(--c-agri)">
+        <div class="brand-plate"><img src="assets/img/brand-wellagro.png" alt="Wellagro" width="700" height="165" loading="lazy" class="logo-wide"></div>
+        <p class="brand-dir"><span lang="en">Agricultural biotechnology</span><span lang="uk">Аграрні біотехнології</span></p>
+        <p><span lang="en">Biological and bioactive preparations for agricultural production.</span><span lang="uk">Біологічні та біоактивні препарати для сільськогосподарського виробництва.</span></p>
+      </article>
+      <article class="brand-card reveal" style="--c:var(--c-forest)">
+        <div class="brand-plate"><img src="assets/img/brand-driada.png" alt="Driada" width="365" height="400" loading="lazy" class="logo-tall"></div>
+        <p class="brand-dir"><span lang="en">Forest biotechnology</span><span lang="uk">Лісові біотехнології</span></p>
+        <p><span lang="en">Specialised biological solutions for forestry.</span><span lang="uk">Спеціалізовані біологічні рішення для лісового господарства.</span></p>
+      </article>
+      <article class="brand-card reveal" style="--c:var(--c-feed)">
+        <div class="brand-plate"><img src="assets/img/brand-elc.png" alt="ELC — Essential Lipid Complex" width="631" height="223" loading="lazy" class="logo-wide"></div>
+        <p class="brand-dir"><span lang="en">Feed biotechnology</span><span lang="uk">Кормові біотехнології</span></p>
+        <p><span lang="en">Emulsified lipid complexes and functional components for the feed industry.</span><span lang="uk">Емульговані ліпідні комплекси та функціональні компоненти для кормової галузі.</span></p>
+      </article>
+      <article class="brand-card reveal" style="--c:var(--c-eco)">
+        <div class="brand-plate"><img src="assets/img/brand-redusept.png" alt="Redusept" width="684" height="108" loading="lazy" class="logo-wide"></div>
+        <p class="brand-dir"><span lang="en">Environmental biotechnology</span><span lang="uk">Екологічні біотехнології</span></p>
+        <p><span lang="en">Biotech products for organic waste processing and environmental tasks.</span><span lang="uk">Біотехнологічні продукти для переробки органічних відходів та вирішення екологічних завдань.</span></p>
+      </article>
+      <article class="brand-card reveal" style="--c:var(--c-cos)">
+        <div class="brand-plate"><img src="assets/img/brand-libcosmetic.png" alt="LIB Cosmetic" width="330" height="400" loading="lazy" class="logo-tall"></div>
+        <p class="brand-dir"><span lang="en">Cosmetic technologies</span><span lang="uk">Косметичні технології</span></p>
+        <p><span lang="en">Development and manufacturing of professional cosmetic products, including under partners' private labels.</span><span lang="uk">Розробка та виробництво професійних косметичних продуктів, зокрема під торговими марками партнерів.</span></p>
+      </article>
+    </div>
+    <p class="brands-note reveal">
+      <span lang="en">LIB keeps building a portfolio of new technologies and products with standalone commercialisation potential.</span>
+      <span lang="uk">Компанія продовжує формувати портфель нових технологій і продуктів з потенціалом самостійної комерціалізації.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ 08 EU PRIORITIES ============ -->
+<section class="section section-eu" id="eu">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker"><span class="num">08</span><span lang="en">EU priorities</span><span lang="uk">Пріоритети ЄС</span></p>
+      <h2>
+        <span lang="en">Aligned with European priorities</span>
+        <span lang="uk">Відповідність пріоритетам Європейського Союзу</span>
+      </h2>
+      <p class="section-intro">
+        <span lang="en">How our directions contribute to the EU's green and bioeconomy agenda and to the UN Sustainable Development Goals.</span>
+        <span lang="uk">Як наші напрями роблять внесок у зелений курс ЄС, політику біоекономіки та Цілі сталого розвитку ООН.</span>
+      </p>
+    </header>
+
+    <div class="matrix-wrap reveal" role="region" aria-labelledby="matrix-caption" tabindex="0">
+      <table class="matrix">
+        <caption id="matrix-caption" class="visually-hidden">
+          <span lang="en">Contribution of LIB directions to EU policy objectives and UN SDGs</span>
+          <span lang="uk">Внесок напрямів ЛІБ у цілі політик ЄС та ЦСР ООН</span>
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col"><span lang="en">Direction</span><span lang="uk">Напрям</span></th>
+            <th scope="col"><span lang="en">Green Deal</span><span lang="uk">Зелений курс</span></th>
+            <th scope="col"><span lang="en">Farm to Fork</span><span lang="uk">Від ферми до виделки</span></th>
+            <th scope="col"><span lang="en">Mission Soil</span><span lang="uk">Місія «Ґрунти»</span></th>
+            <th scope="col"><span lang="en">Circular Economy</span><span lang="uk">Циркулярна економіка</span></th>
+            <th scope="col"><span lang="en">Forest Strategy</span><span lang="uk">Лісова стратегія</span></th>
+            <th scope="col"><span lang="en">Bioeconomy</span><span lang="uk">Біоекономіка</span></th>
+            <th scope="col"><span lang="en">UN SDGs</span><span lang="uk">ЦСР ООН</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="--c:var(--c-agri)">
+            <th scope="row"><i class="dot-c"></i><span lang="en">Agricultural</span><span lang="uk">Аграрні</span></th>
+            <td><span class="m m-full"><span class="visually-hidden"><span lang="en">direct</span><span lang="uk">пряма</span></span></span></td><td><span class="m m-full"><span class="visually-hidden"><span lang="en">direct</span><span lang="uk">пряма</span></span></span></td><td><span class="m m-full"><span class="visually-hidden"><span lang="en">direct</span><span lang="uk">пряма</span></span></span></td><td><span class="m m-part"><span class="visually-hidden"><span lang="en">indirect</span><span lang="uk">опосередкована</span></span></span></td><td></td><td><span class="m m-full"><span class="visually-hidden"><span lang="en">direct</span><span lang="uk">пряма</span></span></span></td>
+            <td class="sdg"><span>2</span><span>15</span></td>
+          </tr>
+          <tr style="--c:var(--c-feed)">
+            <th scope="row"><i class="dot-c"></i><span lang="en">Feed</span><span lang="uk">Кормові</span></th>
+            <td><span class="m m-full"><span class="visually-hidden"><span lang="en">direct</span><span lang="uk">пряма</span></span></span></td><td><span class="m m-full"><span class="visually-hidden"><span lang="en">direct</span><span lang="uk">пряма</span></span></span></td><td></td><td><span class="m m-part"><span class="visually-hidden"><span lang="en">indirect</span><span lang="uk">опосередкована</span></span></span></td><td></td><td><span class="m m-full"><span class="visually-hidden"><span lang="en">direct</span><span lang="uk">пряма</span></span></span></td>
+            <td class="sdg"><span>2</span><span>12</span></td>
+          </tr>
+          <tr style="--c:var(--c-eco)">
+            <th scope="row"><i class="dot-c"></i><span lang="en">Environmental</span><span lang="uk">Екологічні</span></th>
+            <td><span class="m m-full"><span class="visually-hidden"><span lang="en">direct</span><span lang="uk">пряма</span></span></span></td><td></td><td><span class="m m-part"><span class="visually-hidden"><span lang="en">indirect</span><span lang="uk">опосередкована</span></span></span></td><td><span class="m m-full"><span class="visually-hidden"><span lang="en">direct</span><span lang="uk">пряма</span></span></span></td><td></td><td><span class="m m-full"><span class="visually-hidden"><span lang="en">direct</span><span lang="uk">пряма</span></span></span></td>
+            <td class="sdg"><span>12</span><span>13</span></td>
+          </tr>
+          <tr style="--c:var(--c-forest)">
+            <th scope="row"><i class="dot-c"></i><span lang="en">Forest</span><span lang="uk">Лісові</span></th>
+            <td><span class="m m-full"><span class="visually-hidden"><span lang="en">direct</span><span lang="uk">пряма</span></span></span></td><td></td><td><span class="m m-part"><span class="visually-hidden"><span lang="en">indirect</span><span lang="uk">опосередкована</span></span></span></td><td></td><td><span class="m m-full"><span class="visually-hidden"><span lang="en">direct</span><span lang="uk">пряма</span></span></span></td><td><span class="m m-full"><span class="visually-hidden"><span lang="en">direct</span><span lang="uk">пряма</span></span></span></td>
+            <td class="sdg"><span>13</span><span>15</span></td>
+          </tr>
+          <tr style="--c:var(--c-vet)">
+            <th scope="row"><i class="dot-c"></i><span lang="en">Veterinary</span><span lang="uk">Ветеринарні</span></th>
+            <td><span class="m m-part"><span class="visually-hidden"><span lang="en">indirect</span><span lang="uk">опосередкована</span></span></span></td><td><span class="m m-full"><span class="visually-hidden"><span lang="en">direct</span><span lang="uk">пряма</span></span></span></td><td></td><td></td><td></td><td><span class="m m-part"><span class="visually-hidden"><span lang="en">indirect</span><span lang="uk">опосередкована</span></span></span></td>
+            <td class="sdg"><span>2</span><span>3</span></td>
+          </tr>
+          <tr style="--c:var(--c-cos)">
+            <th scope="row"><i class="dot-c"></i><span lang="en">Cosmetic</span><span lang="uk">Косметичні</span></th>
+            <td></td><td></td><td></td><td><span class="m m-part"><span class="visually-hidden"><span lang="en">indirect</span><span lang="uk">опосередкована</span></span></span></td><td></td><td><span class="m m-full"><span class="visually-hidden"><span lang="en">direct</span><span lang="uk">пряма</span></span></span></td>
+            <td class="sdg"><span>9</span><span>12</span></td>
+          </tr>
+          <tr style="--c:var(--c-new)">
+            <th scope="row"><i class="dot-c"></i><span lang="en">New &amp; applied</span><span lang="uk">Нові та прикладні</span></th>
+            <td><span class="m m-part"><span class="visually-hidden"><span lang="en">indirect</span><span lang="uk">опосередкована</span></span></span></td><td></td><td></td><td><span class="m m-part"><span class="visually-hidden"><span lang="en">indirect</span><span lang="uk">опосередкована</span></span></span></td><td></td><td><span class="m m-full"><span class="visually-hidden"><span lang="en">direct</span><span lang="uk">пряма</span></span></span></td>
+            <td class="sdg"><span>9</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scroll-hint" aria-hidden="true"><span lang="en">Swipe the table sideways →</span><span lang="uk">Гортайте таблицю вбік →</span></p>
+    <p class="matrix-legend">
+      <span><span class="m m-full" aria-hidden="true"></span> <span lang="en">direct contribution</span><span lang="uk">пряма відповідність</span></span>
+      <span><span class="m m-part" aria-hidden="true"></span> <span lang="en">indirect contribution</span><span lang="uk">опосередкована відповідність</span></span>
+      <span class="sdg-legend"><span lang="en">SDG 2 Zero hunger · 3 Good health · 9 Industry &amp; innovation · 12 Responsible production · 13 Climate action · 15 Life on land</span><span lang="uk">ЦСР 2 Подолання голоду · 3 Здоров'я · 9 Промисловість та інновації · 12 Відповідальне виробництво · 13 Боротьба зі зміною клімату · 15 Екосистеми суші</span></span>
+    </p>
+
+    <div class="policy-grid">
+      <article class="policy reveal">
+        <h3><span lang="en">European Green Deal</span><span lang="uk">Європейський зелений курс</span></h3>
+        <p><span lang="en">The EU's roadmap to climate neutrality by 2050.</span><span lang="uk">Дорожня карта ЄС до кліматичної нейтральності у 2050 році.</span></p>
+      </article>
+      <article class="policy reveal">
+        <h3><span lang="en">Farm to Fork Strategy</span><span lang="uk">Стратегія «Від ферми до виделки»</span></h3>
+        <p><span lang="en">2030 targets include halving the use and risk of chemical pesticides and cutting fertiliser use by at least 20%.</span><span lang="uk">Цілі до 2030 року: удвічі скоротити використання й ризики хімічних пестицидів і щонайменше на 20% — використання добрив.</span></p>
+      </article>
+      <article class="policy reveal">
+        <h3><span lang="en">EU Mission “A Soil Deal for Europe”</span><span lang="uk">Місія ЄС «Угода про ґрунти для Європи»</span></h3>
+        <p><span lang="en">Leading the transition towards healthy soils by 2030.</span><span lang="uk">Перехід до здорових ґрунтів до 2030 року.</span></p>
+      </article>
+      <article class="policy reveal">
+        <h3><span lang="en">Circular Economy Action Plan</span><span lang="uk">План дій з циркулярної економіки</span></h3>
+        <p><span lang="en">Keeping resources, including bio-waste, in use for as long as possible.</span><span lang="uk">Якомога довше утримувати ресурси, зокрема біовідходи, в обігу.</span></p>
+      </article>
+      <article class="policy reveal">
+        <h3><span lang="en">EU Forest Strategy for 2030</span><span lang="uk">Лісова стратегія ЄС до 2030 року</span></h3>
+        <p><span lang="en">Healthier, more resilient forests, including a pledge to plant 3 billion additional trees by 2030.</span><span lang="uk">Здоровіші й стійкіші ліси, зокрема зобов'язання висадити 3 млрд додаткових дерев до 2030 року.</span></p>
+      </article>
+      <article class="policy reveal">
+        <h3><span lang="en">EU Bioeconomy Strategy</span><span lang="uk">Стратегія біоекономіки ЄС</span></h3>
+        <p><span lang="en">A sustainable and circular economy based on renewable biological resources.</span><span lang="uk">Стала й циркулярна економіка на основі відновлюваних біологічних ресурсів.</span></p>
+      </article>
+    </div>
+    <p class="footnote">
+      <span lang="en">Thematic mapping prepared by LIB to show relevance to EU policy objectives. It does not imply endorsement by the European Union.</span>
+      <span lang="uk">Тематичне зіставлення підготовлене ЛІБ, щоб показати відповідність цілям політик ЄС. Воно не означає схвалення з боку Європейського Союзу.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ 09 IMPACT ============ -->
+<section class="section" id="impact">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker"><span class="num">09</span><span lang="en">Impact</span><span lang="uk">Вплив</span></p>
+      <h2>
+        <span lang="en">The impact we work towards</span>
+        <span lang="uk">Вплив, на який ми працюємо</span>
+      </h2>
+    </header>
+
+    <div class="impact-grid">
+      <article class="impact reveal">
+        <h3><span lang="en">Environment</span><span lang="uk">Довкілля</span></h3>
+        <ul>
+          <li><span lang="en">Replacing part of chemical inputs with biological ones</span><span lang="uk">Заміна частини хімічних засобів біологічними</span></li>
+          <li><span lang="en">Restoring soil fertility</span><span lang="uk">Відновлення родючості ґрунтів</span></li>
+          <li><span lang="en">Turning organic waste into a resource</span><span lang="uk">Перетворення органічних відходів на ресурс</span></li>
+          <li><span lang="en">Supporting forest regeneration</span><span lang="uk">Підтримка відновлення лісів</span></li>
+        </ul>
+      </article>
+      <article class="impact reveal">
+        <h3><span lang="en">Economy</span><span lang="uk">Економіка</span></h3>
+        <ul>
+          <li><span lang="en">Industrial biotech manufacturing in Ukraine</span><span lang="uk">Промислове біотехнологічне виробництво в Україні</span></li>
+          <li><span lang="en">New products and technology-based businesses</span><span lang="uk">Нові продукти й технологічні бізнес-напрями</span></li>
+          <li><span lang="en">More efficient use of feed and agricultural resources</span><span lang="uk">Ефективніше використання кормових і сільськогосподарських ресурсів</span></li>
+        </ul>
+      </article>
+      <article class="impact reveal">
+        <h3><span lang="en">Society</span><span lang="uk">Суспільство</span></h3>
+        <ul>
+          <li><span lang="en">Skilled science and production jobs in the Lviv region</span><span lang="uk">Кваліфіковані наукові й виробничі робочі місця на Львівщині</span></li>
+          <li><span lang="en">Linking applied science with industry</span><span lang="uk">Поєднання прикладної науки з промисловістю</span></li>
+          <li><span lang="en">Contributing to Ukraine's green recovery</span><span lang="uk">Внесок у зелене відновлення України</span></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="kpis reveal">
+      <p class="kpis-title"><span lang="en">Key figures</span><span lang="uk">Ключові показники</span></p>
+      <dl>
+        <div><dt><span lang="en">Production capacity, t / year</span><span lang="uk">Виробнича потужність, т / рік</span></dt><dd class="tbd"></dd></div>
+        <div><dt><span lang="en">Hectares treated with our products</span><span lang="uk">Гектарів оброблено нашими продуктами</span></dt><dd class="tbd"></dd></div>
+        <div><dt><span lang="en">Products in portfolio</span><span lang="uk">Продуктів у портфелі</span></dt><dd class="tbd"></dd></div>
+        <div><dt><span lang="en">Partners &amp; clients</span><span lang="uk">Партнерів і клієнтів</span></dt><dd class="tbd"></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 PARTNERSHIP ============ -->
+<section class="section section-tint" id="partner">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker"><span class="num">10</span><span lang="en">Partnership</span><span lang="uk">Партнерство</span></p>
+      <h2>
+        <span lang="en">Partner with LIB</span>
+        <span lang="uk">Партнерство з ЛІБ</span>
+      </h2>
+      <p class="section-intro">
+        <span lang="en">We are open to cooperation with Ukrainian and international research institutions, universities, technology companies, industrial enterprises, investment funds and innovation support organisations — on joint research, funding for developing and testing new biotechnologies, international innovation projects and new industrial production.</span>
+        <span lang="uk">ЛІБ відкрита до співпраці з українськими та міжнародними науковими установами, університетами, технологічними компаніями, промисловими підприємствами, інвестиційними фондами та організаціями підтримки інновацій — у спільних дослідженнях, залученні фінансування для розробки й випробування нових біотехнологій, міжнародних інноваційних проєктах і створенні нових виробництв.</span>
+      </p>
+    </header>
+
+    <div class="partner-grid">
+      <div class="reveal">
+        <h3 class="list-title"><span lang="en">What LIB brings to a consortium</span><span lang="uk">Що ЛІБ дає консорціуму</span></h3>
+        <ol class="brings">
+          <li>
+            <h4><span lang="en">Industrial partner</span><span lang="uk">Промисловий партнер</span></h4>
+            <p><span lang="en">Own laboratory and production for pilot batches, scale-up and serial manufacturing.</span><span lang="uk">Власна лабораторія та виробництво для дослідних партій, масштабування й серійного випуску.</span></p>
+          </li>
+          <li>
+            <h4><span lang="en">Applied R&amp;D</span><span lang="uk">Прикладні дослідження</span></h4>
+            <p><span lang="en">Microbiology, biochemistry, bioactive substances, formulation and emulsion systems.</span><span lang="uk">Мікробіологія, біохімія, біоактивні речовини, формуляція та емульсійні системи.</span></p>
+          </li>
+          <li>
+            <h4><span lang="en">Testing and implementation</span><span lang="uk">Випробування та впровадження</span></h4>
+            <p><span lang="en">Testing and introducing new products in agriculture, forestry, livestock and waste management.</span><span lang="uk">Випробування та впровадження нових продуктів у сільському й лісовому господарстві, тваринництві та переробці відходів.</span></p>
+          </li>
+          <li>
+            <h4><span lang="en">Route to market</span><span lang="uk">Вихід на ринок</span></h4>
+            <p><span lang="en">Five own brands and contract manufacturing to commercialise project results.</span><span lang="uk">П'ять власних брендів і контрактне виробництво для комерціалізації результатів проєктів.</span></p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="reveal">
+        <h3 class="list-title"><span lang="en">Cooperation formats</span><span lang="uk">Формати співпраці</span></h3>
+        <ul class="formats">
+          <li><span lang="en">Joint research and applied projects</span><span lang="uk">Спільні науково-дослідні та прикладні проєкти</span></li>
+          <li><span lang="en">Grant programmes and international consortia</span><span lang="uk">Грантові програми та міжнародні консорціуми</span></li>
+          <li><span lang="en">Development, testing and implementation of new products</span><span lang="uk">Розробка, випробування та впровадження нових продуктів</span></li>
+          <li><span lang="en">Technology transfer and industrial scale-up</span><span lang="uk">Трансфер технологій та промислове масштабування</span></li>
+          <li><span lang="en">Contract development and manufacturing</span><span lang="uk">Контрактна розробка та виробництво</span></li>
+          <li><span lang="en">Investment and strategic partnership</span><span lang="uk">Інвестиційне та стратегічне партнерство</span></li>
+          <li><span lang="en">Joint commercialisation of technologies</span><span lang="uk">Спільна комерціалізація технологій</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta-block reveal">
+      <p class="cta-text">
+        <span lang="en">We build long-term partnerships that combine scientific potential, production resources and access to new markets.</span>
+        <span lang="uk">Ми прагнемо довгострокових партнерств, що поєднують науковий потенціал, виробничі ресурси та можливості виходу на нові ринки.</span>
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-accent" href="mailto:office@lab-ib.com.ua?subject=Partnership%20%2F%20joint%20project">
+          <span lang="en">Discuss a project</span><span lang="uk">Обговорити проєкт</span>
+          <svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-outline-light" href="tel:+380500700110">+38 050 070 01 10</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTS ============ -->
+<section class="section contacts" id="contacts">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker"><span class="num">11</span><span lang="en">Contacts</span><span lang="uk">Контакти</span></p>
+      <h2>
+        <span lang="en">Get in touch</span>
+        <span lang="uk">Зв'яжіться з нами</span>
+      </h2>
+    </header>
+    <div class="contact-grid">
+      <div>
+        <h3><span lang="en">Company</span><span lang="uk">Компанія</span></h3>
+        <p><span lang="en">LLC “Laboratory of Innovative Biotechnologies”</span><span lang="uk">ТОВ «Лабораторія інноваційних біотехнологій»</span></p>
+      </div>
+      <div>
+        <h3><span lang="en">Registered office</span><span lang="uk">Юридична адреса</span></h3>
+        <address>
+          <span lang="en">106 Bohdana Khmelnytskoho St,<br>Lviv 79024, Ukraine</span>
+          <span lang="uk">79024, Львівська обл., м. Львів,<br>вул. Хмельницького Б., буд. 106</span>
+        </address>
+      </div>
+      <div>
+        <h3><span lang="en">Production</span><span lang="uk">Виробництво</span></h3>
+        <address>
+          <span lang="en">1V Zastavna St, Kozhychi 81083,<br>Yavoriv district, Lviv region, Ukraine</span>
+          <span lang="uk">81083, Львівська обл., Яворівський р-н,<br>с. Кожичі, вул. Заставна, 1В</span>
+        </address>
+      </div>
+      <div>
+        <h3><span lang="en">Contact</span><span lang="uk">Зв'язок</span></h3>
+        <p><a href="tel:+380500700110">+38 050 070 01 10</a><br><a href="mailto:office@lab-ib.com.ua">office@lab-ib.com.ua</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <img src="assets/img/logo-black.png" alt="LIB" width="42" height="31">
+    <p>© 2026 <span lang="en">LLC “Laboratory of Innovative Biotechnologies”</span><span lang="uk">ТОВ «Лабораторія інноваційних біотехнологій»</span></p>
+    <a href="#top" class="to-top"><span lang="en">Back to top ↑</span><span lang="uk">Нагору ↑</span></a>
+  </div>
+</footer>
+
+<!-- Shared icon: a small colony of cells, coloured per card via currentColor -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="colony" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="22" fill="currentColor" opacity=".09"/>
+    <circle cx="24" cy="23" r="7" fill="currentColor"/>
+    <circle cx="14.5" cy="17" r="4.5" fill="currentColor" opacity=".75"/>
+    <circle cx="33" cy="16" r="4" fill="currentColor" opacity=".6"/>
+    <circle cx="34.5" cy="29" r="5" fill="currentColor" opacity=".8"/>
+    <circle cx="22" cy="35" r="4.2" fill="currentColor" opacity=".65"/>
+    <circle cx="12.5" cy="29" r="3.2" fill="currentColor" opacity=".5"/>
+    <circle cx="25" cy="10" r="2.6" fill="currentColor" opacity=".45"/>
+    <circle cx="40" cy="21" r="2" fill="currentColor" opacity=".4"/>
+    <circle cx="31" cy="39" r="2.2" fill="currentColor" opacity=".4"/>
+  </symbol>
+</svg>
+</body>
+</html>

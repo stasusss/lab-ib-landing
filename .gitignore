@@ -1,0 +1,6 @@
+.DS_Store
+.vercel
+.idea/
+
+# Internal notes for the client, kept out of the public repo
+PROPOSAL.md
