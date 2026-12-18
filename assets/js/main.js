@@ -9,13 +9,22 @@
   const META = {
     en: {
       title: 'LIB — Laboratory of Innovative Biotechnologies',
-      description: 'LIB is an independent Ukrainian research-and-production biotech company: from scientific research to industrial biological solutions for agriculture, livestock, forestry and the circular bioeconomy.',
+      description: 'LIB is an independent Ukrainian biotechnology company. Its research spans applied microbiology, biochemistry, organic synthesis and colloid chemistry; it develops bioactive formulations, microbial products and emulsion systems.',
     },
     uk: {
       title: 'ЛІБ — Лабораторія інноваційних біотехнологій',
-      description: 'ЛІБ — незалежна українська науково-виробнича компанія: від наукової розробки до промислового впровадження біотехнологічних рішень для сільського, лісового господарства, тваринництва та циркулярної біоекономіки.',
+      description: 'ЛІБ — незалежна українська науково-виробнича компанія. Науковий профіль поєднує прикладну мікробіологію, біохімію, органічний синтез і колоїдну хімію; компанія розробляє біологічно активні композиції, мікробіологічні препарати й емульсійні системи.',
+    },
+    pl: {
+      title: 'LIB — Laboratorium Innowacyjnych Biotechnologii',
+      description: 'LIB to niezależna ukraińska firma biotechnologiczna. Łączy mikrobiologię stosowaną, biochemię, syntezę organiczną i chemię koloidów; opracowuje bioaktywne formulacje, preparaty mikrobiologiczne i układy emulsyjne.',
+    },
+    es: {
+      title: 'LIB — Laboratorio de Biotecnologías Innovadoras',
+      description: 'LIB es una empresa biotecnológica ucraniana independiente. Combina microbiología aplicada, bioquímica, síntesis orgánica y química coloidal; desarrolla formulaciones bioactivas, productos microbianos y sistemas de emulsión.',
     },
   };
+  const altKey = (lang) => 'alt' + lang[0].toUpperCase() + lang.slice(1);
 
   function setLang(lang, persist) {
     if (!META[lang]) lang = 'en';
@@ -26,12 +35,14 @@
       b.setAttribute('aria-pressed', String(b.dataset.setLang === lang));
     });
     document.querySelectorAll('[data-alt-en]').forEach((img) => {
-      img.alt = lang === 'uk' ? img.dataset.altUk : img.dataset.altEn;
+      img.alt = img.dataset[altKey(lang)] || img.dataset.altEn;
     });
+    document.querySelectorAll('[data-form-lang]').forEach((input) => { input.value = lang; });
+    document.dispatchEvent(new CustomEvent('lib:langchange', { detail: lang }));
     if (persist) {
       try { localStorage.setItem('lib-lang', lang); } catch (e) { /* storage unavailable */ }
       const url = new URL(location.href);
-      url.searchParams.set('lang', lang === 'uk' ? 'uk' : 'en');
+      url.searchParams.set('lang', lang);
       history.replaceState(null, '', url);
     }
   }
@@ -67,19 +78,187 @@
     if (e.key === 'Escape' && nav.classList.contains('is-open')) { closeNav(); toggle.focus(); }
   });
 
-  // Highlight the nav item of the section in view.
+  // Highlight the nav item of the section in view. A section without its own item
+  // (team, partners…) highlights the nearest item above it; the hero highlights none.
   const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
-  const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const sections = [...document.querySelectorAll('main > section[id]')];
+  const linkFor = new Map();
+  let current = null;
+  sections.forEach((s) => {
+    current = navLinks.find((a) => a.getAttribute('href') === '#' + s.id) || current;
+    linkFor.set(s, current);
+  });
   const spy = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
+      const active = linkFor.get(entry.target);
       navLinks.forEach((a) => {
-        if (a.getAttribute('href') === '#' + entry.target.id) a.setAttribute('aria-current', 'true');
+        if (a === active) a.setAttribute('aria-current', 'true');
         else a.removeAttribute('aria-current');
       });
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   sections.forEach((s) => spy.observe(s));
+
+  /* ---------------- Contact dialog & form ---------------- */
+  initContact();
+
+  function initContact() {
+    const dialog = document.querySelector('[data-contact-dialog]');
+    const form = document.querySelector('[data-contact-form]');
+    // Without <dialog> support the "Contact us" links keep working as plain links.
+    if (!dialog || !form || typeof dialog.showModal !== 'function') return;
+
+    const status = form.querySelector('[data-form-status]');
+    const submit = form.querySelector('[data-form-submit]');
+    const MAIL = 'office@lab-ib.com.ua';
+    const TEXT = {
+      en: { sending: 'Sending…', ok: 'Thank you! Your message has been sent. We will reply by email.', fail: 'The message could not be sent. Please write to us directly at ' },
+      uk: { sending: 'Надсилаємо…', ok: 'Дякуємо! Повідомлення надіслано. Ми відповімо електронною поштою.', fail: 'Не вдалося надіслати повідомлення. Напишіть нам напряму: ' },
+      pl: { sending: 'Wysyłanie…', ok: 'Dziękujemy! Wiadomość została wysłana. Odpowiemy e-mailem.', fail: 'Nie udało się wysłać wiadomości. Napisz do nas bezpośrednio: ' },
+      es: { sending: 'Enviando…', ok: '¡Gracias! Su mensaje ha sido enviado. Le responderemos por correo electrónico.', fail: 'No se pudo enviar el mensaje. Escríbanos directamente a ' },
+    };
+    const t = () => TEXT[root.lang] || TEXT.en;
+
+    document.querySelectorAll('[data-contact-open]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeNav();
+        dialog.showModal();
+      });
+    });
+
+    // The close button uses invoker commands (command="close"); add a click handler where they are missing.
+    if (!('commandForElement' in HTMLButtonElement.prototype)) {
+      dialog.querySelectorAll('[data-dialog-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
+    }
+
+    // Light dismiss for browsers without closedby="any": the press and the release must both be outside.
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+      dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e)) dialog.close(); });
+    }
+
+    // Once a message has been sent, the next opening starts clean.
+    dialog.addEventListener('close', () => {
+      if (form.dataset.sent) { delete form.dataset.sent; setStatus('', ''); }
+    });
+
+    function setStatus(kind, text, withMail) {
+      status.className = 'form-status' + (kind ? ' is-' + kind : '');
+      status.textContent = text;
+      if (withMail) {
+        const a = document.createElement('a');
+        a.href = 'mailto:' + MAIL;
+        a.textContent = MAIL;
+        status.append(a, '.');
+      }
+    }
+
+    // The browser checks required fields and the email format before 'submit' fires.
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submit.disabled = true;
+      setStatus('', t().sending);
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error('send failed: ' + res.status);
+        form.reset();
+        form.dataset.sent = '1';
+        setStatus('ok', t().ok);
+      } catch (err) {
+        // e.g. the GitHub Pages preview, which cannot run send.php
+        setStatus('error', t().fail, true);
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    initFieldErrors(form);
+  }
+
+  // Keep aria-invalid and the error message link in step with :user-invalid,
+  // and announce an error once when the visitor leaves a field.
+  function initFieldErrors(form) {
+    const fields = () => [...form.querySelectorAll('input:not([type="hidden"]), textarea')];
+    // Only the text of the active language is read out.
+    const spoken = (node) => (node.querySelector(`[lang="${root.lang}"]`) || node).textContent.replace(/\s+/g, ' ').trim();
+
+    const announcer = document.createElement('div');
+    announcer.setAttribute('aria-live', 'polite');
+    announcer.className = 'visually-hidden';
+    document.body.append(announcer);
+    let announceTimer;
+    let announcedField;
+
+    // aria-describedby lists the error only while it is shown: referenced text is read even when hidden.
+    const linkError = (el, shown) => {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+      else el.removeAttribute('aria-describedby');
+    };
+
+    const announceError = (el) => {
+      const error = document.getElementById(el.dataset.error);
+      if (!error) return;
+      const label = el.labels?.[0] ? spoken(el.labels[0]) + ': ' : '';
+      clearTimeout(announceTimer);
+      announcer.textContent = '';
+      announcedField = el;
+      // Let the screen reader finish announcing the next focused field first.
+      announceTimer = setTimeout(() => { announcer.textContent = label + spoken(error); }, 500);
+    };
+
+    const flagged = new WeakSet();
+    const announced = new WeakSet();
+    const syncAria = (el, announce = false) => {
+      if (!el.matches?.('input, textarea') || el.type === 'hidden') return;
+      if (el.matches(':user-invalid')) {
+        if (announce && !announced.has(el)) { announceError(el); announced.add(el); }
+        el.setAttribute('aria-invalid', 'true');
+        linkError(el, true);
+        flagged.add(el);
+      } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+        el.setAttribute('aria-invalid', 'false');
+        linkError(el, false);
+        flagged.delete(el);
+        announced.delete(el);
+        if (announcedField === el) { clearTimeout(announceTimer); announcer.textContent = ''; }
+      }
+    };
+
+    fields().forEach((el) => syncAria(el));
+    form.addEventListener('blur', (e) => syncAria(e.target, true), true);
+    form.addEventListener('input', (e) => { if (e.target.hasAttribute('aria-invalid')) syncAria(e.target); });
+    form.addEventListener('change', (e) => syncAria(e.target, true), true);
+    // On a failed submit, hide the browser's own tooltip (it speaks the browser's language, not the
+    // page's) and focus the first invalid field ourselves: focus reads its error, so these aren't announced.
+    let focusedFirst = false;
+    form.addEventListener('invalid', (e) => {
+      e.preventDefault();
+      if (!focusedFirst) {
+        focusedFirst = true;
+        e.target.focus();
+        setTimeout(() => { focusedFirst = false; });
+      }
+      announced.add(e.target);
+      syncAria(e.target);
+    }, true);
+    form.addEventListener('reset', () => { setTimeout(() => fields().forEach((el) => syncAria(el))); });
+  }
 
   /* ---------------- Petri dish ---------------- */
   initDish();
@@ -178,7 +357,25 @@
       li.style.setProperty('--y', (ly * 100).toFixed(2) + '%');
     });
 
-    let size = 0, dpr = 1;
+    // On narrow phones a long label (e.g. "Medio ambiente") could run off the screen: nudge it back in.
+    const fitLabels = () => {
+      const margin = 6;
+      const maxRight = document.documentElement.clientWidth - margin;
+      labels.forEach((a) => {
+        const li = a.parentElement;
+        li.style.setProperty('--dx', '0px');
+        const r = a.getBoundingClientRect();
+        let dx = 0;
+        if (r.right > maxRight) dx = maxRight - r.right;
+        else if (r.left < margin) dx = margin - r.left;
+        if (dx) li.style.setProperty('--dx', dx.toFixed(1) + 'px');
+      });
+    };
+    fitLabels();
+    new ResizeObserver(fitLabels).observe(dish);
+    document.addEventListener('lib:langchange', fitLabels);
+
+    let size = 0, dpr = 1, printing = false;
     function resize() {
       const rect = dish.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -252,9 +449,12 @@
       // Dish body + agar
       const cx = C * S, cy = C * S, R = DISH_R * S;
       ctx.save();
-      ctx.shadowColor = 'rgba(16,32,26,.18)';
-      ctx.shadowBlur = 40 * dpr;
-      ctx.shadowOffsetY = 18 * dpr;
+      // PDF output turns canvas blur into grey boxes, so the printed dish has no shadow.
+      if (!printing) {
+        ctx.shadowColor = 'rgba(16,32,26,.18)';
+        ctx.shadowBlur = 40 * dpr;
+        ctx.shadowOffsetY = 18 * dpr;
+      }
       const agar = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.3, R * 0.1, cx, cy, R);
       agar.addColorStop(0, '#fbf9f1');
       agar.addColorStop(0.7, '#f1eedf');
@@ -395,7 +595,8 @@
     document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
     reduceMotion.addEventListener('change', applyMotionPref);
     new ResizeObserver(resize).observe(dish);
-    addEventListener('beforeprint', () => { lastT = Math.max(lastT, 6); draw(lastT); });
+    addEventListener('beforeprint', () => { printing = true; lastT = Math.max(lastT, 6); draw(lastT); });
+    addEventListener('afterprint', () => { printing = false; draw(lastT); });
 
     resize();
     applyMotionPref();

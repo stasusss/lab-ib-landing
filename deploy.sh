@@ -12,7 +12,7 @@ set -euo pipefail
 HOST="topcargo@topcargo.ftp.tools"
 KEY="$HOME/.ssh/lab_ib_hosting"
 REMOTE_DIR="/home/topcargo/lab-ib.com.ua/www/"
-SITE_FILES=(index.html assets)
+SITE_FILES=(index.html send.php assets)
 
 cd "$(dirname "$0")"
 
