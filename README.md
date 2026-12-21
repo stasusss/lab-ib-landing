@@ -38,7 +38,7 @@ The script uploads only `index.html`, `send.php` and `assets/` from the last com
 - `assets/css/style.css` — design tokens, layout, scroll reveals, print styles (the "Company profile (PDF)" button prints the page).
 - `assets/js/main.js` — language switch, navigation, contact dialog and form, petri-dish canvas illustration.
 - `send.php` — contact form handler: emails the message to office@lab-ib.com.ua and answers with JSON. The GitHub Pages preview cannot run PHP, so there the form offers the email address instead.
-- `assets/fonts/` — self-hosted Literata, Onest and JetBrains Mono (latin, latin-ext, cyrillic).
+- `assets/fonts/` — self-hosted Literata and Onest (latin, latin-ext, cyrillic).
 - `assets/img/` — photos and logos taken from the current site.
 
 ## Placeholders
