@@ -594,8 +594,8 @@ html[lang="es"] .tbd::before { content: "por confirmar"; }
 
 .print-head { display: none; }
 
-/* ---------- Contact dialog ---------- */
-.contact-dialog {
+/* ---------- Dialogs: contact form, company profile ---------- */
+.contact-dialog, .profile-dialog {
   width: min(36rem, 100% - 2rem); max-height: calc(100dvh - 2rem);
   padding: 0; border: 1px solid var(--line); border-radius: calc(var(--radius) + .25rem);
   background: var(--paper); color: var(--ink);
@@ -603,7 +603,7 @@ html[lang="es"] .tbd::before { content: "por confirmar"; }
 }
 /* Keep scroll gestures inside the dialog from moving the page behind it */
 dialog:modal { overscroll-behavior: contain; }
-.contact-dialog::backdrop {
+:is(.contact-dialog, .profile-dialog)::backdrop {
   background: rgb(16 32 26 / .45);
   backdrop-filter: blur(3px);
   overflow: hidden; overscroll-behavior: contain;
@@ -617,6 +617,27 @@ dialog:modal { overscroll-behavior: contain; }
   &:hover { border-color: var(--ink); }
 }
 .dialog-intro { color: var(--ink-2); font-size: .95rem; }
+
+/* The page preview scrolls; the title and the buttons stay in place */
+.profile-dialog {
+  width: min(56rem, 100% - 2rem); height: calc(100dvh - 2rem); overflow: hidden;
+  &[open] { display: flex; flex-direction: column; }
+  .dialog-head { align-items: center; margin: 0; padding: 1rem clamp(1rem, 3vw, 1.5rem); }
+}
+.profile-view {
+  flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain;
+  padding: clamp(.75rem, 3vw, 1.5rem);
+  background: #d9d6ca; border-block: 1px solid var(--line);
+  &:focus-visible { outline-offset: -3px; }
+}
+.profile-pages {
+  display: grid; gap: clamp(.75rem, 3vw, 1.5rem); max-width: 48rem; margin: 0 auto; padding: 0; list-style: none;
+  img { display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 6px 24px -12px rgb(16 32 26 / .5); }
+}
+.profile-actions {
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem;
+  padding: 1rem clamp(1rem, 3vw, 1.5rem);
+}
 
 .field { display: grid; gap: .35rem; margin-bottom: 1rem; }
 .field label { font: 500 .72rem/1.3 var(--label); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
@@ -703,6 +724,10 @@ dialog:modal { overscroll-behavior: contain; }
   .factsheet dl > div { grid-template-columns: 1fr; gap: .25rem; }
   .hero-facts { grid-template-columns: 1fr 1fr; }
   .dish-labels a { font-size: .62rem; padding: .22rem .45rem .22rem .35rem; }
+  /* Both buttons on one row, so more of the document stays visible */
+  .profile-actions { gap: .5rem; padding-block: .75rem; }
+  .profile-actions .btn { flex: 1 1 auto; justify-content: center; padding-inline: .75rem; font-size: .92rem; }
+  .profile-actions .i { display: none; }
 }
 
 /* ---------- Print: "Company profile" PDF ---------- */
@@ -713,7 +738,7 @@ dialog:modal { overscroll-behavior: contain; }
   body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
   .site-header, .skip-link, .pause-btn, .cta-row, .to-top, .nav-toggle,
-  .dish-figure figcaption, .contact-dialog, .contact-profile { display: none !important; }
+  .dish-figure figcaption, .contact-dialog, .profile-dialog, .contact-profile { display: none !important; }
 
   .print-head {
     display: flex !important; align-items: center; gap: 10px;
@@ -741,7 +766,12 @@ dialog:modal { overscroll-behavior: contain; }
   .logo-wide { max-height: 2.4rem; }
   .logo-tall { max-height: 4.5rem; }
   .team-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
-  .contact-grid { grid-template-columns: repeat(3, 1fr); }
+  .contact-grid, .context-grid { grid-template-columns: repeat(3, 1fr); }
+  /* One row per partner group, so the whole section fits on a page */
+  .partner-list { grid-template-columns: repeat(4, 1fr); gap: 12px 14px; }
+  .partner-list:has(> :nth-child(5)) { grid-template-columns: repeat(5, 1fr); }
+  .partner-name { font-size: 12px; }
+  .partner-note { font-size: 10px; }
   .partner-logo { height: 3.25rem; margin-bottom: .3rem; }
   .partner-mono { width: 3.25rem; height: 3.25rem; font-size: .75rem; }
   .partner-mono.is-long { font-size: .38rem; }
@@ -749,13 +779,14 @@ dialog:modal { overscroll-behavior: contain; }
   .factsheet { position: static; box-shadow: none; }
   .dir-card, .stage, .brand-card, .policy, .partner, .pipeline-callout,
   .cta-block, .priority, .ph, .questions > div, .cap-list li { break-inside: avoid; }
-  .section-head { break-inside: avoid; }
+  .section-head { break-inside: avoid; break-after: avoid; }
+  .ukraine-note, .contacts, .pipeline, .photo-mosaic, .team-grid, p { break-inside: avoid; }
+  .contacts { break-after: avoid; }
   .kicker, h2, h3, .list-title { break-after: avoid; }
 
   .photo-mosaic { grid-template-columns: repeat(4, 1fr); }
   .ph-main { grid-column: auto; }
   .ph-main img { aspect-ratio: 4 / 3; }
 
-  #pipeline, #collaboration { break-before: page; }
   .cta-block { display: none; }
 }

@@ -32,12 +32,24 @@ Access is by the SSH key `~/.ssh/lab_ib_hosting` (named `lab-ib-deploy` in adm.t
 
 The script uploads only `index.html`, `send.php` and `assets/` from the last commit (uncommitted changes are not deployed) and removes other files from the site directory. A backup of the previous site is on the server in `~/backups/` and locally in `.backups/` (git-ignored).
 
+## Company profile PDF
+
+The PDFs are printed from `index.html`, so rebuild them after every change to texts, images or styles and commit the result:
+
+```bash
+node tools/build-pdf.mjs
+```
+
+It takes about 20 seconds and needs macOS, Google Chrome, `cwebp` (`brew install webp`) and Node 22+. `deploy.sh` warns when the content is newer than the PDFs.
+
 ## Structure
 
 - `index.html` — all content; every text has a span per language (`lang="en"`, `"uk"`, `"pl"`, `"es"`), and CSS hides the inactive ones. The language comes from `?lang=`, then the visitor's saved choice, then the browser language, else English.
-- `assets/css/style.css` — design tokens, layout, scroll reveals, print styles (the "Company profile (PDF)" button prints the page).
-- `assets/js/main.js` — language switch, navigation, contact dialog and form, petri-dish canvas illustration.
+- `assets/css/style.css` — design tokens, layout, scroll reveals, print styles (also the source of the company profile PDF).
+- `assets/js/main.js` — language switch, navigation, profile and contact dialogs, form, petri-dish canvas illustration.
 - `send.php` — contact form handler: emails the message to the addresses in `$recipients` and answers with JSON. The GitHub Pages preview cannot run PHP, so there the form offers the email address instead.
+- `assets/pdf/` — the company profile per language and its page images, shown in the dialog behind the "Profile PDF" buttons. Generated, do not edit by hand.
+- `tools/build-pdf.mjs` — generates `assets/pdf/` by printing the page in headless Chrome.
 - `assets/fonts/` — self-hosted Literata and Onest (latin, latin-ext, cyrillic).
 - `assets/img/` — photos and logos taken from the current site.
 

@@ -1,4 +1,4 @@
-/* LIB landing — language switch, navigation, print, petri-dish illustration. */
+/* LIB landing — language switch, navigation, dialogs, petri-dish illustration. */
 (() => {
   'use strict';
 
@@ -52,9 +52,6 @@
     b.addEventListener('click', () => setLang(b.dataset.setLang, true));
   });
 
-  /* ---------------- Print / PDF profile ---------------- */
-  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
-
   /* ---------------- Header & navigation ---------------- */
   const header = document.querySelector('[data-header]');
   const nav = document.querySelector('[data-nav]');
@@ -100,6 +97,80 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   sections.forEach((s) => spy.observe(s));
 
+  /* ---------------- Dialogs ---------------- */
+  // Fallbacks for <dialog> features that are still missing in some browsers.
+  function enhanceDialog(dialog) {
+    // The close button uses invoker commands (command="close"); add a click handler where they are missing.
+    if (!('commandForElement' in HTMLButtonElement.prototype)) {
+      dialog.querySelectorAll('[data-dialog-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
+    }
+
+    // Light dismiss for browsers without closedby="any": the press and the release must both be outside.
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+      dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e)) dialog.close(); });
+    }
+  }
+
+  /* ---------------- Company profile (PDF) dialog ---------------- */
+  initProfile();
+
+  // The dialog shows page images rather than an embedded PDF: phones do not render PDFs inside a page.
+  // The files come from tools/build-pdf.mjs, which prints this same page.
+  function initProfile() {
+    const dialog = document.querySelector('[data-profile-dialog]');
+    const openers = document.querySelectorAll('[data-profile-open]');
+    if (!dialog || typeof dialog.showModal !== 'function') {
+      openers.forEach((b) => b.addEventListener('click', () => window.print()));
+      return;
+    }
+
+    const view = dialog.querySelector('[data-profile-view]');
+    const list = dialog.querySelector('[data-profile-list]');
+    const download = dialog.querySelector('[data-profile-download]');
+    const pageCount = Object.fromEntries(dialog.dataset.profilePages.split(' ').map((pair) => pair.split(':')));
+    const version = '?v=' + dialog.dataset.profileVersion;
+    const pageAlt = {
+      en: (n, all) => `Page ${n} of ${all}`,
+      uk: (n, all) => `Сторінка ${n} з ${all}`,
+      pl: (n, all) => `Strona ${n} z ${all}`,
+      es: (n, all) => `Página ${n} de ${all}`,
+    };
+    let shown = null;
+
+    function fill(lang) {
+      if (shown === lang) return;
+      shown = lang;
+      const all = Number(pageCount[lang]);
+      list.replaceChildren(...Array.from({ length: all }, (_, i) => {
+        const li = document.createElement('li');
+        const img = new Image(1240, 1754);
+        img.loading = i ? 'lazy' : 'eager';
+        img.alt = pageAlt[lang](i + 1, all);
+        img.src = `assets/pdf/preview/${lang}-${i + 1}.webp${version}`;
+        li.append(img);
+        return li;
+      }));
+      download.href = `assets/pdf/LIB-company-profile-${lang}.pdf${version}`;
+      download.download = `LIB-company-profile-${lang}.pdf`;
+    }
+
+    openers.forEach((b) => b.addEventListener('click', () => {
+      closeNav();
+      fill(root.lang);
+      dialog.showModal();
+      view.scrollTop = 0;
+    }));
+    // Prints the page itself with its print styles, i.e. the same document as the PDF.
+    dialog.querySelector('[data-profile-print]').addEventListener('click', () => window.print());
+    enhanceDialog(dialog);
+  }
+
   /* ---------------- Contact dialog & form ---------------- */
   initContact();
 
@@ -128,21 +199,7 @@
       });
     });
 
-    // The close button uses invoker commands (command="close"); add a click handler where they are missing.
-    if (!('commandForElement' in HTMLButtonElement.prototype)) {
-      dialog.querySelectorAll('[data-dialog-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
-    }
-
-    // Light dismiss for browsers without closedby="any": the press and the release must both be outside.
-    if (!('closedBy' in HTMLDialogElement.prototype)) {
-      const outside = (e) => {
-        const r = dialog.getBoundingClientRect();
-        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-      };
-      let pressedOutside = false;
-      dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
-      dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e)) dialog.close(); });
-    }
+    enhanceDialog(dialog);
 
     // Once a message has been sent, the next opening starts clean.
     dialog.addEventListener('close', () => {

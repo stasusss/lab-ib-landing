@@ -20,7 +20,7 @@
 <link rel="preload" href="assets/fonts/Literata-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Onest-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261222">
-<link rel="stylesheet" href="assets/css/style.css?v=20261222">
+<link rel="stylesheet" href="assets/css/style.css?v=20261222b">
 <script>
   // Pick the language before first paint to avoid a flash of the wrong one:
   // ?lang= in the URL, then the visitor's saved choice, then the browser language.
@@ -61,7 +61,7 @@
   }
 }
 </script>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=20261222b" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="uk">Перейти до змісту</span><span lang="pl">Przejdź do treści</span><span lang="es">Saltar al contenido</span></a>
@@ -105,7 +105,7 @@
         <svg class="i" aria-hidden="true" viewBox="0 0 20 20"><rect x="2.5" y="4.5" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m3.5 6 6.5 5 6.5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
         <span class="btn-label"><span lang="en">Contact us</span><span lang="uk">Зв'язатися</span><span lang="pl">Napisz do nas</span><span lang="es">Contáctenos</span></span>
       </a>
-      <button type="button" class="btn btn-small btn-outline btn-pdf" data-print>
+      <button type="button" class="btn btn-small btn-outline btn-pdf" data-profile-open>
         <span lang="en">Profile PDF</span><span lang="uk">Профіль PDF</span><span lang="pl">Profil PDF</span><span lang="es">Perfil PDF</span>
       </button>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
@@ -145,7 +145,7 @@
           <span lang="en">Research areas</span><span lang="uk">Напрями досліджень</span><span lang="pl">Obszary badań</span><span lang="es">Áreas de investigación</span>
           <svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <button type="button" class="btn btn-outline" data-print>
+        <button type="button" class="btn btn-outline" data-profile-open>
           <svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v10m-4-4 4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span lang="en">Company profile (PDF)</span><span lang="uk">Профіль компанії (PDF)</span><span lang="pl">Profil firmy (PDF)</span><span lang="es">Perfil de la empresa (PDF)</span>
         </button>
@@ -824,7 +824,7 @@
       </div>
       <div class="contact-profile">
         <h3><span lang="en">Company profile</span><span lang="uk">Профіль компанії</span><span lang="pl">Profil firmy</span><span lang="es">Perfil de la empresa</span></h3>
-        <p><button type="button" class="link-btn" data-print><span lang="en">Save as PDF</span><span lang="uk">Зберегти як PDF</span><span lang="pl">Zapisz jako PDF</span><span lang="es">Guardar como PDF</span></button></p>
+        <p><button type="button" class="link-btn" data-profile-open><span lang="en">View PDF</span><span lang="uk">Переглянути PDF</span><span lang="pl">Zobacz PDF</span><span lang="es">Ver PDF</span></button></p>
       </div>
     </div>
   </div>
@@ -839,6 +839,31 @@
     <a href="#top" class="to-top"><span lang="en">Back to top ↑</span><span lang="uk">Нагору ↑</span><span lang="pl">Do góry ↑</span><span lang="es">Volver arriba ↑</span></a>
   </div>
 </footer>
+
+<!-- ============ COMPANY PROFILE DIALOG ============ -->
+<!-- data-profile-pages and data-profile-version are written by tools/build-pdf.mjs -->
+<dialog class="profile-dialog" id="profile-dialog" closedby="any" aria-labelledby="profile-title" data-profile-dialog data-profile-pages="en:9 uk:9 pl:9 es:9" data-profile-version="0da0ec49">
+  <div class="dialog-head">
+    <h1 id="profile-title"><span lang="en">Company profile</span><span lang="uk">Профіль компанії</span><span lang="pl">Profil firmy</span><span lang="es">Perfil de la empresa</span></h1>
+    <button type="button" class="dialog-close" commandfor="profile-dialog" command="close" data-dialog-close>
+      <svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span class="visually-hidden"><span lang="en">Close</span><span lang="uk">Закрити</span><span lang="pl">Zamknij</span><span lang="es">Cerrar</span></span>
+    </button>
+  </div>
+  <div class="profile-view" role="region" aria-labelledby="profile-title" tabindex="0" data-profile-view>
+    <ol class="profile-pages" data-profile-list></ol>
+  </div>
+  <div class="profile-actions">
+    <a class="btn btn-primary" href="assets/pdf/LIB-company-profile-en.pdf" download autofocus data-profile-download>
+      <svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v10m-4-4 4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span lang="en">Download PDF</span><span lang="uk">Завантажити PDF</span><span lang="pl">Pobierz PDF</span><span lang="es">Descargar PDF</span>
+    </a>
+    <button type="button" class="btn btn-outline" data-profile-print>
+      <svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M6 7V3h8v4M6 14H3.5V7.5h13V14H14M6 11.5h8V17H6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span lang="en">Print</span><span lang="uk">Роздрукувати</span><span lang="pl">Drukuj</span><span lang="es">Imprimir</span>
+    </button>
+  </div>
+</dialog>
 
 <!-- ============ CONTACT DIALOG ============ -->
 <dialog class="contact-dialog" id="contact-dialog" closedby="any" aria-labelledby="contact-title" data-contact-dialog>

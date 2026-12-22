@@ -29,6 +29,13 @@ if [[ -n "$(git status --porcelain -- "${SITE_FILES[@]}")" ]]; then
   git status --short -- "${SITE_FILES[@]}" >&2
 fi
 
+# The profile PDFs are printed from the page, so they go stale when it changes.
+content_time="$(git log -1 --format=%ct -- index.html assets/css assets/img assets/fonts)"
+pdf_time="$(git log -1 --format=%ct -- assets/pdf)"
+if (( content_time > ${pdf_time:-0} )); then
+  echo "Warning: the site changed after the profile PDFs were built. Run: node tools/build-pdf.mjs" >&2
+fi
+
 ssh_cmd="ssh -i $KEY -o IdentitiesOnly=yes -o BatchMode=yes -o LogLevel=ERROR"
 
 # Refuse to run if the target directory is not there (wrong path or wrong account).
