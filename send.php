@@ -1,5 +1,5 @@
 <?php
-// Contact form handler for the LIB site. Messages go to office@lab-ib.com.ua.
+// Contact form handler for the LIB site. Messages go to every address in $recipients.
 // Answers with JSON: {"ok": true} or {"ok": false, "error": "..."}.
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -17,7 +17,8 @@ if (!empty($_POST['website'])) {
     exit;
 }
 
-$to = 'office@lab-ib.com.ua';
+$recipients = ['office@lab-ib.com.ua', 'viktoriyaped@wellagro.com.ua'];
+$to = implode(', ', $recipients);
 
 $clean = static function ($value) {
     return trim(strip_tags(is_string($value) ? $value : ''));

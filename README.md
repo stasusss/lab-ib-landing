@@ -37,7 +37,7 @@ The script uploads only `index.html`, `send.php` and `assets/` from the last com
 - `index.html` — all content; every text has a span per language (`lang="en"`, `"uk"`, `"pl"`, `"es"`), and CSS hides the inactive ones. The language comes from `?lang=`, then the visitor's saved choice, then the browser language, else English.
 - `assets/css/style.css` — design tokens, layout, scroll reveals, print styles (the "Company profile (PDF)" button prints the page).
 - `assets/js/main.js` — language switch, navigation, contact dialog and form, petri-dish canvas illustration.
-- `send.php` — contact form handler: emails the message to office@lab-ib.com.ua and answers with JSON. The GitHub Pages preview cannot run PHP, so there the form offers the email address instead.
+- `send.php` — contact form handler: emails the message to the addresses in `$recipients` and answers with JSON. The GitHub Pages preview cannot run PHP, so there the form offers the email address instead.
 - `assets/fonts/` — self-hosted Literata and Onest (latin, latin-ext, cyrillic).
 - `assets/img/` — photos and logos taken from the current site.
 
