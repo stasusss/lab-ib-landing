@@ -30,9 +30,9 @@ if [[ -n "$(git status --porcelain -- "${SITE_FILES[@]}")" ]]; then
 fi
 
 # The profile PDFs are printed from the page, so they go stale when it changes.
-content_time="$(git log -1 --format=%ct -- index.html assets/css assets/img assets/fonts)"
-pdf_time="$(git log -1 --format=%ct -- assets/pdf)"
-if (( content_time > ${pdf_time:-0} )); then
+# Lines that only bump a "?v=" cache version do not count.
+pdf_commit="$(git log -1 --format=%H -- assets/pdf)"
+if [[ -n "$(git diff -I '<(script|link) .*[?]v=' "$pdf_commit" HEAD -- index.html assets/css assets/img assets/fonts)" ]]; then
   echo "Warning: the site changed after the profile PDFs were built. Run: node tools/build-pdf.mjs" >&2
 fi
 

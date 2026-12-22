@@ -143,6 +143,16 @@
     };
     let shown = null;
 
+    // Safari prints lazy images it has not reached yet as empty boxes. Slow ones must not block printing for long.
+    function loadLazyImages() {
+      const pending = [...document.querySelectorAll('main img')].filter((img) => {
+        img.loading = 'eager';
+        return !img.complete;
+      });
+      const loaded = pending.map((img) => new Promise((done) => { img.onload = img.onerror = done; }));
+      return Promise.race([Promise.all(loaded), new Promise((done) => { setTimeout(done, 4000); })]);
+    }
+
     function fill(lang) {
       if (shown === lang) return;
       shown = lang;
@@ -167,7 +177,17 @@
       view.scrollTop = 0;
     }));
     // Prints the page itself with its print styles, i.e. the same document as the PDF.
-    dialog.querySelector('[data-profile-print]').addEventListener('click', () => window.print());
+    // Safari leaves every sheet after the first one blank while a modal dialog is open, so close it meanwhile.
+    dialog.querySelector('[data-profile-print]').addEventListener('click', async () => {
+      const scroll = view.scrollTop;
+      dialog.close();
+      await loadLazyImages();
+      addEventListener('afterprint', () => {
+        dialog.showModal();
+        view.scrollTop = scroll;
+      }, { once: true });
+      window.print();
+    });
     enhanceDialog(dialog);
   }
 
