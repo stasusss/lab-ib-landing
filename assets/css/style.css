@@ -176,7 +176,7 @@ h3 { font-family: var(--serif); font-size: 1.4rem; line-height: 1.2; letter-spac
 .header-inner { display: flex; align-items: center; gap: 1.25rem; min-block-size: var(--header-h); }
 
 .brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; flex: none; }
-.brand img { width: 2.6rem; height: auto; }
+.brand img { width: 3.65rem; height: auto; }
 .brand-name { font: 500 .8rem/1.2 var(--sans); letter-spacing: .01em; }
 
 .nav { display: flex; gap: .15rem; margin-inline: auto; }
