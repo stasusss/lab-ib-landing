@@ -489,6 +489,12 @@ html[lang="es"] .tbd::before { content: "por confirmar"; }
 }
 .logo-wide { max-height: 3.25rem; width: auto; max-width: min(80%, 17rem); }
 .logo-tall { max-height: 7rem; width: auto; }
+.brand-plate.is-pair {
+  display: flex; justify-content: center; align-items: center; gap: clamp(1rem, 8%, 2rem);
+  img { max-height: none; height: auto; }
+  .logo-tall { width: 36%; max-width: 7.5rem; }
+  .logo-wide { width: 46%; max-width: 9.5rem; }
+}
 .brand-dir {
   display: flex; align-items: center; gap: .45rem; margin-bottom: .5rem !important;
   font: 500 .72rem/1.3 var(--label) !important; letter-spacing: .04em; text-transform: uppercase; color: var(--ink) !important;
@@ -783,7 +789,10 @@ dialog:modal { overscroll-behavior: contain; }
   .cta-block, .priority, .ph, .questions > div, .cap-list li { break-inside: avoid; }
   .section-head { break-inside: avoid; break-after: avoid; }
   .ukraine-note, .contacts, .pipeline, .photo-mosaic, .team-grid, p { break-inside: avoid; }
-  .contacts { break-after: avoid; }
+  /* Keep the copyright line on the page with the contacts */
+  .contacts { break-after: avoid; padding-bottom: 12px; }
+  .site-footer { padding-block: 8px 0; break-inside: avoid; }
+  .context-intro { font-size: 1.05rem; }
   .kicker, h2, h3, .list-title { break-after: avoid; }
 
   .photo-mosaic { grid-template-columns: repeat(4, 1fr); }
